@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>F1 Tracker 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-logo">F<span>1</span> TRACKER</div>
+    <div class="header-badge">2026 Season</div>
+  </header>
+
+  <!-- SCREENS -->
+  <div class="screens">
+
+    <!-- HOME -->
+    <div class="screen active" id="screen-home">
+      <div class="hero-card">
+        <div class="hero-label">Próxima Corrida · R7</div>
+        <div class="hero-race">🇪🇸 GP Barcelona-Catalunya</div>
+        <div class="hero-date">Barcelona · 12–14 de Junho, 2026</div>
+        <div class="hero-countdown">
+          <div class="cd-block"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">dias</span></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-block"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">hrs</span></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-block"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">min</span></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-block"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl">seg</span></div>
+        </div>
+      </div>
+      <div class="section-title">Último Resultado — Mônaco R6</div>
+      <div class="result-list" id="last-results"></div>
+    </div>
+
+    <!-- STANDINGS -->
+    <div class="screen" id="screen-stand">
+      <div style="height:16px"></div>
+      <div class="standings-tabs">
+        <button class="tab-btn active" onclick="switchTab('drivers',this)">Pilotos</button>
+        <button class="tab-btn" onclick="switchTab('teams',this)">Construtores</button>
+      </div>
+      <div class="standings-list" id="standings-list"></div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="screen" id="screen-cal">
+      <div class="section-title" style="padding-top:16px">Calendário 2026</div>
+      <div class="cal-list" id="cal-list"></div>
+    </div>
+
+  </div><!-- /screens -->
+
+  <!-- DRIVER OVERLAY -->
+  <div class="driver-overlay" id="driver-overlay">
+    <button class="overlay-back" onclick="closeDriver()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 12H5M12 5l-7 7 7 7"/>
+      </svg>
+      Voltar
+    </button>
+    <div id="driver-detail"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="nav('home',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/>
+      </svg>
+      Início
+    </button>
+    <button class="nav-btn" onclick="nav('stand',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 20h18M8 20V10m4 10V4m4 16v-6"/>
+      </svg>
+      Posições
+    </button>
+    <button class="nav-btn" onclick="nav('cal',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="4" width="18" height="18" rx="2"/>
+        <path d="M16 2v4M8 2v4M3 10h18"/>
+      </svg>
+      Calendário
+    </button>
+  </nav>
+
+</div><!-- /app -->
+
+<script src="app.js"></script>
+</body>
+</html>
